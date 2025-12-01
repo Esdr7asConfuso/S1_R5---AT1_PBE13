@@ -1,0 +1,350 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Projeto Final
+meta:
+  id: wrk_05be4dfadde3414d87f528f95136a1b5
+  created: 1763989186190
+  modified: 1764614897625
+  description: ""
+collection:
+  - name: Cliente
+    meta:
+      id: fld_eb0d691aa35f476998b3380a0a46ec5b
+      created: 1764591915648
+      modified: 1764592783999
+      sortKey: -1764591946970
+      description: ""
+    children:
+      - url: http://localhost:8081/cliente
+        name: Cadastrar Cliente
+        meta:
+          id: req_280232096c144b699aaa8ae93ddd9ead
+          created: 1763989186213
+          modified: 1764592780556
+          isPrivate: false
+          description: ""
+          sortKey: -1764591992973
+        method: POST
+        body:
+          mimeType: application/json
+          text: >-
+            {
+            	"nome_cliente" : " Tiago da Silva Pereira ",
+            	"cpf_cliente": "49149675874",
+            	"data_nacimento":"2008-09-21",
+            	"email_cliente":"tiagoesdra@gmail.com",
+            	"numero_casa":"970",
+            	"bairro_cliente":"dallorto",
+            	"cidade_cliente":"Sumaré",
+            	"estado_cliente":"São Paulo",
+            	"cep_cliente": "13179030",
+            	"logradouro" : "Rua das Flores, 123, Bairro Jardim Primavera, Cidade: São Paulo, SP, CEP: 01234-567"
+            	}
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/clientes
+        name: Mostrar Todos
+        meta:
+          id: req_26d97ef1f0244fc6a7fc968b80099f9a
+          created: 1764591997740
+          modified: 1764614924363
+          isPrivate: false
+          description: ""
+          sortKey: -1764591992723
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.1.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/clientes/1
+        name: Delete Cliente
+        meta:
+          id: req_d0655ca6721147508e3f6a0f037cba20
+          created: 1764593276856
+          modified: 1764615105575
+          isPrivate: false
+          description: ""
+          sortKey: -1764591992523
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.1.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/clientes/2
+        name: UPDATE Cliente
+        meta:
+          id: req_0bde27a0ad8b416eaff53ec8829c20dd
+          created: 1764614931360
+          modified: 1764615829266
+          isPrivate: false
+          description: ""
+          sortKey: -1764591992573
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	 "nome_cliente": "Tiago da Silva Pereira",
+               "cpf_cliente":"4914967887",
+               "data_nacimento":"2008-09-22",
+               "email_cliente":"tiagoesdranas3@gmail.com",
+               "numero_casa":"980",
+               "bairro_cliente": "Villa Flora",
+               "cidade_cliente": "Rua dos frifas",
+               "estado_cliente": "São Paulo",
+               "cep_cliente": "13809878",
+               "logradouro": "Villa Flora 980"
+
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.1.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Pedidos
+    meta:
+      id: fld_97da4212a88740e1953a4bb503577d80
+      created: 1764591927052
+      modified: 1764594492493
+      sortKey: -1764591927052
+      description: ""
+    children:
+      - url: http://localhost:8081/pedido
+        name: Criar Produto
+        meta:
+          id: req_68fa306e316745de8b0aa1e52307bf36
+          created: 1764005134545
+          modified: 1764594678239
+          isPrivate: false
+          description: ""
+          sortKey: -1764594514484
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            "cpf_cliente":"49149675874",
+            "data_entrega":"2008-12-09",
+            "tipo_entrega":"urgente",
+            "distancia": "30",
+            "kg_peso":"4" ,
+            "kg_valor":"3",
+            "km_valor": "2",
+            "kg_valor": "4"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.0.0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/pedidos/1
+        name: UPDATE pedidos
+        meta:
+          id: req_afc6dc3e915548a3834dffe18a3782f1
+          created: 1764592774706
+          modified: 1764615933800
+          isPrivate: false
+          description: ""
+          sortKey: -1764594514409
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"tipo_entrega": "imediata",
+             "distancia" : "3.00",
+             "kg_peso": "5.00"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.1.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/pedidos
+        name: Mostrar Todos
+        meta:
+          id: req_ffd6cff556384ce1b7abc22d36ac9972
+          created: 1764593766712
+          modified: 1764614982563
+          isPrivate: false
+          description: ""
+          sortKey: -1764594514434
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.1.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Entrega
+    meta:
+      id: fld_f8602d04a041444799fe4235d4b702b2
+      created: 1764591966688
+      modified: 1764614850404
+      sortKey: -1764590378867.5
+      description: ""
+    children:
+      - url: http://localhost:8081/entrega
+        name: Entrega e Cálculo
+        meta:
+          id: req_459674a7b96a4a3b809f00797255fc2a
+          created: 1764588842287
+          modified: 1764615167685
+          isPrivate: false
+          description: ""
+          sortKey: -1764591983265
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "id_pedido":1, 
+            	  "status_entrega": "cancelado"  
+               
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.1.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/entregas/1
+        name: New Request
+        meta:
+          id: req_0a6fe717b8ba4cd1b94ba3840c9ceaa1
+          created: 1764605141304
+          modified: 1764605316784
+          isPrivate: false
+          description: ""
+          sortKey: -1764591983165
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.1.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/entrega/1
+        name: New Request
+        meta:
+          id: req_88a594c732104974b254aae6efb61f84
+          created: 1764605145264
+          modified: 1764606414379
+          isPrivate: false
+          description: ""
+          sortKey: -1764591983215
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "status_entrega": "entregue"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.1.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_d7b4925dc746c5cf54dec3ef0b59e294ac63358c
+    created: 1763989186201
+    modified: 1763989186201
+environments:
+  name: Base Environment
+  meta:
+    id: env_d7b4925dc746c5cf54dec3ef0b59e294ac63358c
+    created: 1763989186196
+    modified: 1763989186196
+    isPrivate: false

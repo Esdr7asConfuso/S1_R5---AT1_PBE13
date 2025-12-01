@@ -3,7 +3,10 @@ const clienteRoutes=express.Router();
 
 const {clienteController} = require('../controllers/clienteController');
 
-clienteRoutes.get('/clientes', clienteController.);
-
+clienteRoutes.post('/cliente',clienteController.criarCliente);
+clienteRoutes.get('/clientes', clienteController.selecionarTodosClientes);
+clienteRoutes.get('/cliente/:id', clienteController.buscarClientePorId);
+clienteRoutes.put('/clientes/:id_cliente', clienteController.atualizaCliente);
+clienteRoutes.delete('/clientes/:id_cliente', clienteController.excluirCliente);
 
 module.exports = {clienteRoutes}
