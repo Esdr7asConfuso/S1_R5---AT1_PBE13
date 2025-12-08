@@ -24,20 +24,34 @@ const pedidosModel = {
  * @throws {Error} Caso ocorra falha na execução da query.
  */
 
-    inserirPedido: async ( pCpfCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor
-    ) => {
+    inserirPedido: async (pidCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor,
+    pStatusEntrega, pValorDistancia, pDesconto, pTaxaExtra, pValorTotal, pValorPeso) => {
 
-        const sql = `
-            INSERT INTO pedidos 
-            (cpf_cliente, data_entrega, tipo_entrega, distancia, kg_peso, km_valor, kg_valor)
-            VALUES ( ?, ?, ?, ?, ?, ?, ?);
-        `;
+    // Inserindo pedido
+    const sqlPedidos = `
+        INSERT INTO pedidos 
+        (id_cliente, data_entrega, tipo_entrega, distancia, kg_peso, km_valor, kg_valor)
+        VALUES (?, ?, ?, ?, ?, ?, ?);`;
+    const valuesPedidos = [pidCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor];
+    const [rowsPedido] = await pool.query(sqlPedidos, valuesPedidos);
 
-        const values = [ pCpfCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor
-        ];
+    // Inserindo entrega vinculada ao pedido
+    const sqlEntrega = `
+        INSERT INTO entregas 
+        (id_pedido, status_entrega, valor_distancia, desconto, taxa_extra, valor_total, valor_peso)
+        VALUES (?, ?, ?, ?, ?, ?, ?);`;
+    const valuesEntrega = [
+        rowsPedido.insertId, // aqui usamos corretamente o insertId do pedido
+        pStatusEntrega = 'pendente',
+        pValorDistancia,
+        pDesconto,
+        pTaxaExtra,
+        pValorTotal,
+        pValorPeso
+    ];
+    const [rowsEntrega] = await pool.query(sqlEntrega, valuesEntrega);
 
-        const [rows] = await pool.query(sql, values);
-        return rows;
+    return {rowsPedido, rowsEntrega}; // ou rowsEntrega se quiser retornar a entrega
     },
 
     /**
@@ -102,16 +116,16 @@ const pedidosModel = {
  * @throws {Error} Caso ocorra falha ao atualizar o registro.
  */
 
-    atualizarPedido: async (pIdEntrega, pCpfCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor, pIdPedido
+    atualizarPedido: async ( pidCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor, pIdPedido
     ) => {
 
         const sql = `
             UPDATE pedidos 
-            SET  cpf_cliente=?, data_entrega=?, tipo_entrega=?, distancia=?, kg_peso=?, km_valor=?, kg_valor=?
+            SET  id_cliente =? ,data_entrega=?, tipo_entrega=?, distancia=?, kg_peso=?, km_valor=?, kg_valor=?
             WHERE id_pedido=?;
         `;
 
-        const values = [pIdEntrega, pCpfCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor, pIdPedido
+        const values = [ pidCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor, pIdPedido
         ];
 
         const [rows] = await pool.query(sql, values);

@@ -1,7 +1,7 @@
 const mysql = require('mysql2/promise');
 
 const pool = mysql.createPool({
-    host: '10.87.169.53',
+    host: '10.87.169.27',
     user: 'thiago',
     password: 'MySQL1234',
     database: 'registro_seguro',
@@ -17,7 +17,7 @@ const pool = mysql.createPool({
         console.log('conectado ao mysql');
         connection.release();
     } catch (error) {
-        console.error('erro ao tentar conectar ao mysql: ${error}');
+        console.error(`erro ao tentar conectar ao mysql: ${error}`);
 
     }
 })();

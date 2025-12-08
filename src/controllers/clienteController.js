@@ -6,7 +6,7 @@ const clienteController = {
 /**
      * cria um novo cliente
      *
-     * @param {string} pCpfCliente - CPF do cliente.
+     * @param {req,res} pCpfCliente - CPF do cliente.
      * @param {string} pDataEntrega - Data da entrega (YYYY-MM-DD).
      * @param {string} pTipoEntrega - Tipo de entrega: "normal" ou "urgente".
      * @param {number} pDistancia - Distância percorrida em km.
@@ -82,8 +82,7 @@ const clienteController = {
  * @function selecionarTodosClientes
  *
  * @description
- * Controlador responsável por listar todos os clientes cadastrados.
- * Retorna uma mensagem caso não exista nenhum cliente registrado.
+ * Responsável por listar todos os clientes cadastrados.
  *
  * @async
  * @param {object} req - Objeto de requisição Express.
@@ -111,9 +110,7 @@ const clienteController = {
  * @function atualizaCliente
  *
  * @description
- * Controlador responsável por atualizar os dados de um cliente.
- * Recebe o ID via `req.params` e os dados atualizados via `req.body`.
- *
+ * Responsável por atualizar os dados de um cliente.
  * @async
  * @param {object} req - Objeto de requisição Express contendo parâmetros e corpo.
  * @param {object} res - Objeto de resposta Express.
@@ -180,8 +177,7 @@ const clienteController = {
  *
  * @description
  * Controlador responsável por buscar um cliente específico pelo ID.
- * O ID pode ser recebido através de query (`?id=1`) ou params (`/clientes/1`).
- *
+ * 
  * @async
  * @param {object} req - Objeto de requisição Express.
  * @param {object} res - Objeto de resposta Express.
@@ -219,8 +215,7 @@ const clienteController = {
  * @function excluirCliente
  *
  * @description
- * Controlador responsável por deletar um cliente pelo ID informado.
- * Antes de excluir, verifica se o cliente existe.
+ * Ele vai excluir um cliente pelo ID
  *
  * @async
  * @param {object} req - Objeto de requisição Express.
@@ -234,7 +229,7 @@ const clienteController = {
 
     excluirCliente: async (req, res) => {
         try {
-            const id = Number (req.params.id);
+            const id = Number (req.params.id_cliente);
             if(!id || !Number.isInteger(id)) {
                 return res.status(400).json({message: 'Forneça um ID válido'});
             }
@@ -250,6 +245,12 @@ const clienteController = {
             }
 }
         }catch (error) {
+
+            if(error.errno === 1451) {
+                return res.status(400).json({
+                    error: 'Erro em ecluir o cliente: Cliente está associada em outra tabela', errorMessage: error.message
+                })
+            }
             console.error(error);
             res.status(500).json({message: 'Ocorreu um erro no servidor', errorMessage: error.message});
         }

@@ -15,12 +15,12 @@ collection:
       sortKey: -1764591946970
       description: ""
     children:
-      - url: http://localhost:8081/cliente
+      - url: http://localhost:8081/clientes
         name: Cadastrar Cliente
         meta:
           id: req_280232096c144b699aaa8ae93ddd9ead
           created: 1763989186213
-          modified: 1764592780556
+          modified: 1765201806389
           isPrivate: false
           description: ""
           sortKey: -1764591992973
@@ -29,8 +29,8 @@ collection:
           mimeType: application/json
           text: >-
             {
-            	"nome_cliente" : " Tiago da Silva Pereira ",
-            	"cpf_cliente": "49149675874",
+            	"nome_cliente" : " Tiago da Silva Esdras ",
+            	"cpf_cliente": "49149675844",
             	"data_nacimento":"2008-09-21",
             	"email_cliente":"tiagoesdra@gmail.com",
             	"numero_casa":"970",
@@ -76,12 +76,12 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8081/clientes/1
+      - url: http://localhost:8081/clientes/2
         name: Delete Cliente
         meta:
           id: req_d0655ca6721147508e3f6a0f037cba20
           created: 1764593276856
-          modified: 1764615105575
+          modified: 1765210738615
           isPrivate: false
           description: ""
           sortKey: -1764591992523
@@ -104,7 +104,7 @@ collection:
         meta:
           id: req_0bde27a0ad8b416eaff53ec8829c20dd
           created: 1764614931360
-          modified: 1764615829266
+          modified: 1765210761793
           isPrivate: false
           description: ""
           sortKey: -1764591992573
@@ -113,8 +113,8 @@ collection:
           mimeType: application/json
           text: |-
             {
-            	 "nome_cliente": "Tiago da Silva Pereira",
-               "cpf_cliente":"4914967887",
+            	 "nome_cliente": "José Pessego",
+               "cpf_cliente":"4914967884",
                "data_nacimento":"2008-09-22",
                "email_cliente":"tiagoesdranas3@gmail.com",
                "numero_casa":"980",
@@ -148,12 +148,12 @@ collection:
       sortKey: -1764591927052
       description: ""
     children:
-      - url: http://localhost:8081/pedido
+      - url: http://localhost:8081/pedidos/
         name: Criar Produto
         meta:
           id: req_68fa306e316745de8b0aa1e52307bf36
           created: 1764005134545
-          modified: 1764594678239
+          modified: 1765211032548
           isPrivate: false
           description: ""
           sortKey: -1764594514484
@@ -162,14 +162,14 @@ collection:
           mimeType: application/json
           text: |-
             {
-            "cpf_cliente":"49149675874",
-            "data_entrega":"2008-12-09",
+            	"id_cliente":2,
+            "data_entrega":"2008-12-11",
             "tipo_entrega":"urgente",
-            "distancia": "30",
-            "kg_peso":"4" ,
-            "kg_valor":"3",
-            "km_valor": "2",
-            "kg_valor": "4"
+            "distancia": 30,
+            "kg_peso":10,
+            "km_valor": 10,
+            "kg_valor": 10
+
             }
         headers:
           - name: Content-Type
@@ -184,24 +184,30 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8081/pedidos/1
+      - url: http://localhost:8081/pedidos/4
         name: UPDATE pedidos
         meta:
           id: req_afc6dc3e915548a3834dffe18a3782f1
           created: 1764592774706
-          modified: 1764615933800
+          modified: 1765211657574
           isPrivate: false
           description: ""
           sortKey: -1764594514409
         method: PUT
         body:
           mimeType: application/json
-          text: |-
-            {
-            	"tipo_entrega": "imediata",
-             "distancia" : "3.00",
-             "kg_peso": "5.00"
-            }
+          text: "\t{
+
+            \t\t\"tipo_entrega\": \"urgente\",
+
+            \t\t\"distancia\": \"30.00\",
+
+            \t\t\"kg_peso\": \"10.00\"
+
+            \t}
+
+
+            \ "
         headers:
           - name: Content-Type
             value: application/json
@@ -222,12 +228,17 @@ collection:
         meta:
           id: req_ffd6cff556384ce1b7abc22d36ac9972
           created: 1764593766712
-          modified: 1764614982563
+          modified: 1765211199383
           isPrivate: false
           description: ""
           sortKey: -1764594514434
         method: GET
+        body:
+          mimeType: application/json
+          text: ""
         headers:
+          - name: Content-Type
+            value: application/json
           - name: User-Agent
             value: insomnia/12.1.0
             description: ""
@@ -253,7 +264,7 @@ collection:
         meta:
           id: req_459674a7b96a4a3b809f00797255fc2a
           created: 1764588842287
-          modified: 1764615167685
+          modified: 1765201869476
           isPrivate: false
           description: ""
           sortKey: -1764591983265
@@ -262,8 +273,8 @@ collection:
           mimeType: application/json
           text: |-
             {
-                "id_pedido":1, 
-            	  "status_entrega": "cancelado"  
+                "id_pedido":4, 
+            	  "status_entrega": "calculado"  
                
             }
         headers:
@@ -309,7 +320,7 @@ collection:
         meta:
           id: req_88a594c732104974b254aae6efb61f84
           created: 1764605145264
-          modified: 1764606414379
+          modified: 1765211495137
           isPrivate: false
           description: ""
           sortKey: -1764591983215
@@ -318,7 +329,7 @@ collection:
           mimeType: application/json
           text: |-
             {
-              "status_entrega": "entregue"
+              "status_entrega": "normal"
             }
         headers:
           - name: Content-Type

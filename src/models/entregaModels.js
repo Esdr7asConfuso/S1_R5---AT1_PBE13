@@ -33,8 +33,7 @@ const entregaModel = {
  *
  * @description
  * Cria uma nova entrega no banco de dados, vinculada a um pedido já existente.
- * Todos os valores necessários para cálculo (distância, peso, taxas, desconto)
- * devem ser fornecidos previamente pelo controller.
+ * 
  *
  * @async
  * @param {number} id_pedido - ID do pedido ao qual a entrega pertence.

@@ -9,9 +9,7 @@ const entregaController = {
      * @function mostraTodasEntregas
      * 
      * @description
-     * Controlador responsável por listar todas as entregas cadastradas no sistema.
-     * - Chama o model para consultar todos os registros.
-     * - Retorna uma mensagem caso não existam entregas cadastradas.
+     * Ele vai listar todas as entregas 
      * 
      * @param {Object} req - Requisição HTTP.
      * @param {Object} res - Resposta HTTP enviada ao cliente.
@@ -39,19 +37,14 @@ const entregaController = {
 
     /**
      * @function criaNovaEntrega
-     * 
-     * @description
-     * Controlador responsável por criar uma nova entrega a partir de um pedido existente.
-     * - Valida a existência do id do pedido.
-     * - Calcula valores baseados em distância, peso e tipo de entrega.
-     * - Aplica descontos e taxas extras quando aplicáveis.
-     * - Chama o model para inserir a nova entrega no banco.
-     * 
-     * @param {Object} req - Requisição HTTP contendo os dados do pedido e status da entrega.
-     * @param {Object} res - Resposta HTTP enviada ao cliente.
-     * 
-     * @returns {JSON} Mensagem de sucesso e dados da entrega criada.
-     */
+ * 
+ * @description
+ * Vai criar uma nova entrega
+ * @param {Object} req - Objeto de requisição HTTP contendo os dados do pedido e status da entrega.
+ * @param {Object} res - Objeto de resposta HTTP enviado ao cliente.
+ * 
+ * @returns {Object} Retorna mensagem de sucesso e dados da entrega criada.
+ */
 
 criaNovaEntrega: async (req, res) => {
     try {
@@ -114,12 +107,8 @@ criaNovaEntrega: async (req, res) => {
      * 
      * @description
      * Controlador responsável por atualizar o status de uma entrega existente.
-     * - Valida se o ID da entrega e o novo status foram fornecidos.
-     * - Chama o model para atualizar o status no banco de dados.
-     * 
      * @param {Object} req - Requisição HTTP contendo o ID da entrega e novo status.
      * @param {Object} res - Resposta HTTP enviada ao cliente.
-     * 
      * @returns {JSON} Mensagem de sucesso e resultado da atualização.
      */
 
@@ -153,9 +142,7 @@ criaNovaEntrega: async (req, res) => {
      * @function deletaEntrega
      * 
      * @description
-     * Controlador responsável por excluir uma entrega do sistema.
-     * - Valida se o ID da entrega foi fornecido e se é um número válido.
-     * - Chama o model para remover a entrega do banco de dados.
+     * Vai excluir uma entrega do sistema
      * @param {Object} req - Requisição HTTP contendo o ID da entrega a ser excluída.
      * @param {Object} res - Resposta HTTP enviada ao cliente.
      * 

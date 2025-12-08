@@ -3,76 +3,80 @@ const { pedidosModel } = require('../models/pedidosModels');
 
 const pedidosController = {
 
-/**
-     * cria um novo cliente
+    /**
+     ** Cria um pedido.
      *
      * @param {string} pCpfCliente - CPF do cliente.
-     * @param {string} pDataEntrega - Data da entrega (YYYY-MM-DD).
+     * @param {string} pDataEntrega - Data da entrega (formato YYYY-MM-DD).
      * @param {string} pTipoEntrega - Tipo de entrega: "normal" ou "urgente".
-     * @param {number} pDistancia - Distância percorrida em km.
+     * @param {number} pDistancia - Distância percorrida em quilômetros.
      * @param {number} pKgPeso - Peso da carga em kg.
      * @param {number} pKmValor - Valor calculado pela distância.
      * @param {number} pKgValor - Valor calculado pelo peso.
-     * @returns {Promise<object>} Retorna informações do INSERT (insertId, affectedRows).
+     * @returns {Promise<object>} Retorna informações do INSERT, incluindo `insertId` e `affectedRows`.
      *
-     * @example
-     * const resultado = await pedidosModel.inserirPedido(
-     *   "12345678901",
-     *   "2025-01-20",
-     *   "urgente",
-     *   12,
-     *   30,
-     *   120,
-     *   600
-     * );
-     *
-     * // Resultado esperado
-     * {
-     *   insertId: 15,
-     *   affectedRows: 1
-     * }
-     */
-
+    * @example
+    * const resultado = await pedidosModel.inserirPedido(
+    *   "12345678901",
+    *   "2025-01-20",
+    *   "urgente",
+    *   12,
+    *   30,
+    *   120,
+    *   600
+    * );
+    *
+    * // Resultado esperado
+    * {
+    *   insertId: 15,
+    *   affectedRows: 1
+    * }
+    */
     criaPedido: async (req, res) => {
         try {
             const {
-
-                cpf_cliente,
+                id_cliente,
                 data_entrega,
                 tipo_entrega,
                 distancia,
-                kg_peso,
-                km_valor,
-                kg_valor
+                kg_peso
             } = req.body;
 
-            console.log(
-                cpf_cliente,
-                data_entrega,
-                tipo_entrega,
-                distancia,
-                kg_peso,
-                km_valor,
-                kg_valor)
-
-            if (!cpf_cliente || !data_entrega || !tipo_entrega || !distancia || !kg_peso || !km_valor || !kg_valor) {
+            // Valida campos obrigatórios
+            if (!id_cliente || !data_entrega || !tipo_entrega || !distancia || !kg_peso) {
                 return res.status(400).json({ erro: "Todos os campos devem ser preenchidos." });
             }
 
             if (tipo_entrega !== "normal" && tipo_entrega !== "urgente") {
                 return res.status(400).json({ erro: "O tipo de entrega deve ser 'normal' ou 'urgente'." });
             }
-            
-            const resultado = await pedidosModel.inserirPedido(
 
-                cpf_cliente,
+            // Valores fixos para cálculo
+            const km_valor = 5; // R$ por km
+            const kg_valor = 10; // R$ por kg
+            const taxa_extra = tipo_entrega === 'urgente' ? 20 : 0; // taxa extra para entrega urgente
+
+            // Cálculos
+            const valor_distancia = distancia * km_valor;
+            const valor_peso = kg_peso * kg_valor;
+            const desconto = tipo_entrega === 'normal' && valor_distancia > 50 ? 10 : 0; // exemplo de desconto
+            const valor_total = valor_distancia + valor_peso + taxa_extra - desconto;
+
+            // Chama o model com os valores calculados
+            const resultado = await pedidosModel.inserirPedido(
+                id_cliente,
                 data_entrega,
                 tipo_entrega,
                 distancia,
                 kg_peso,
                 km_valor,
-                kg_valor
-
+                kg_valor,
+                'pendente',        // status_entrega
+                valor_distancia,
+                desconto,
+                taxa_extra,
+                valor_total,
+                valor_peso
             );
 
             return res.status(201).json({
@@ -89,10 +93,11 @@ const pedidosController = {
         }
     },
 
+
     /**
      * Seleciona todos os pedidos cadastrados.
      *
-     * @returns {Promise<object[]>} Retorna lista completa de pedidos.
+     * @returns {Promise<object[]>} Retorna uma lista com todos os pedidos.
      *
      * @example
      * const lista = await pedidosModel.selecionarTodos();
@@ -101,13 +106,8 @@ const pedidosController = {
     selecionaTodosPedidos: async (req, res) => {
         try {
             const pedidos = await pedidosModel.selecionarTodos();
-            const pedidosComCliente = await Promise.all(pedidos.map(async (pedido) => {
-                const cliente = await ClienteModel.selecionarClientePorCpf(pedido.cpf_cliente);
-                return {
-                    pedido, cliente_nome: cliente ? cliente.nome : null
-                };
-            }));
-            return res.status(200).json(pedidosComCliente);
+
+            return res.status(200).json(pedidos);
         } catch (erro) {
             return res.status(500).json({
                 erro: erro.message || "Erro ao buscar pedidos."
@@ -116,18 +116,17 @@ const pedidosController = {
     },
 
     /**
-     * Atualiza um pedido existente.
-     *
-     * @param {string} pIdEntrega - ID da entrega (se existir).
-     * @param {string} pCpfCliente - CPF do cliente.
-     * @param {string} pDataEntrega - Data da entrega.
-     * @param {string} pTipoEntrega - Tipo da entrega.
-     * @param {number} pDistancia - Distância percorrida.
-     * @param {number} pKgPeso - Peso em kg.
-     * @param {number} pKmValor - Valor referente ao km.
-     * @param {number} pKgValor - Valor referente ao peso.
-     * @param {number} pIdPedido - ID do pedido a ser atualizado.
-     * @returns {Promise<object>} Retorna o resultado da atualização.
+ * Atualiza um pedido existente.
+ * @param {string} pIdEntrega - ID da entrega (se existir).
+ * @param {string} pCpfCliente - CPF do cliente.
+ * @param {string} pDataEntrega - Data da entrega.
+ * @param {string} pTipoEntrega - Tipo da entrega.
+ * @param {number} pDistancia - Distância percorrida.
+ * @param {number} pKgPeso - Peso em kg.
+ * @param {number} pKmValor - Valor referente ao km.
+ * @param {number} pKgValor - Valor referente ao peso.
+ * @param {number} pIdPedido - ID do pedido a ser atualizado.
+ * @returns {Promise<object>}
      *
      * @example
      * const resultado = await pedidosModel.atualizarPedido(
@@ -178,35 +177,33 @@ const pedidosController = {
     },
 
     /**
-     * Exclui um pedido peli id do cliente.
-     *
-     * @param {number} pIdPedido - ID do pedido.
-     * @returns {Promise<object>} Retorna o resultado da exclusão.
-     *
-     * @example
-     * const resultado = await pedidosModel.excluirPedido(15);
-     */
+ * Exclui um pedido pelo ID
+ *
+ * @param {number} pIdPedido - ID do pedido excluido.
+ * @returns {Promise<object>} Retorna o resultado.
+ *
+ */
 
-deletePedido: async (req, res) => {
+    deletePedido: async (req, res) => {
         try {
-            const id = Number (req.params.id_pedido);
-            if(!id || !Number.isInteger(id)) {
-                return res.status(400).json({message: 'Forneça um ID válido'});
-}
+            const id = Number(req.params.id_pedido);
+            if (!id || !Number.isInteger(id)) {
+                return res.status(400).json({ message: 'Forneça um ID válido' });
+            }
             const PedidoSelecionado = await pedidosModel.selecionarPorId(id);
-            if (PedidoSelecionado.length === 0){
-                throw new Error ('Registro não localizado');
+            if (PedidoSelecionado.length === 0) {
+                throw new Error('Registro não localizado');
             } else {
                 const resultado = await pedidosModel.excluirPedido(id);
-                if(resultado.affectedRows === 1){
-                res.status(200).json({message: 'produto excluido com sucesso', data: resultado});
-            } else{
-                throw new Error('Não foi possível excluir o produto');
+                if (resultado.affectedRows === 1) {
+                    res.status(200).json({ message: 'produto excluido com sucesso', data: resultado });
+                } else {
+                    throw new Error('Não foi possível excluir o produto');
+                }
             }
-}
-        }catch (error) {
+        } catch (error) {
             console.error(error);
-            res.status(500).json({message: 'Ocorreu um erro no servidor', errorMessage: error.message});
+            res.status(500).json({ message: 'Ocorreu um erro no servidor', errorMessage: error.message });
         }
     }
 };
