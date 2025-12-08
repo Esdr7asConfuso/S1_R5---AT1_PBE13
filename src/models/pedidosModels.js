@@ -25,33 +25,31 @@ const pedidosModel = {
  */
 
     inserirPedido: async (pidCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor,
-    pStatusEntrega, pValorDistancia, pDesconto, pTaxaExtra, pValorTotal, pValorPeso) => {
+        pStatusEntrega, pValorDistancia, pDesconto, pTaxaExtra, pValorTotal, pValorPeso) => {
 
-    // Inserindo pedido
-    const sqlPedidos = `
+        const sqlPedidos = `
         INSERT INTO pedidos 
         (id_cliente, data_entrega, tipo_entrega, distancia, kg_peso, km_valor, kg_valor)
         VALUES (?, ?, ?, ?, ?, ?, ?);`;
-    const valuesPedidos = [pidCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor];
-    const [rowsPedido] = await pool.query(sqlPedidos, valuesPedidos);
+        const valuesPedidos = [pidCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor];
+        const [rowsPedido] = await pool.query(sqlPedidos, valuesPedidos);
 
-    // Inserindo entrega vinculada ao pedido
-    const sqlEntrega = `
+        const sqlEntrega = `
         INSERT INTO entregas 
         (id_pedido, status_entrega, valor_distancia, desconto, taxa_extra, valor_total, valor_peso)
         VALUES (?, ?, ?, ?, ?, ?, ?);`;
-    const valuesEntrega = [
-        rowsPedido.insertId, // aqui usamos corretamente o insertId do pedido
-        pStatusEntrega = 'pendente',
-        pValorDistancia,
-        pDesconto,
-        pTaxaExtra,
-        pValorTotal,
-        pValorPeso
-    ];
-    const [rowsEntrega] = await pool.query(sqlEntrega, valuesEntrega);
+        const valuesEntrega = [
+            rowsPedido.insertId,
+            pStatusEntrega = 'pendente',
+            pValorDistancia,
+            pDesconto,
+            pTaxaExtra,
+            pValorTotal,
+            pValorPeso
+        ];
+        const [rowsEntrega] = await pool.query(sqlEntrega, valuesEntrega);
 
-    return {rowsPedido, rowsEntrega}; // ou rowsEntrega se quiser retornar a entrega
+        return { rowsPedido, rowsEntrega };
     },
 
     /**
@@ -116,22 +114,64 @@ const pedidosModel = {
  * @throws {Error} Caso ocorra falha ao atualizar o registro.
  */
 
-    atualizarPedido: async ( pidCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor, pIdPedido
+    atualizarPedido: async ( pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor, pIdPedido, pStatusEntrega, pValorDistancia, pDesconto, pTaxaExtra, pValorTotal, pValorPeso
     ) => {
+        const connection = await pool.getConnection();
+        try {
+            await connection.beginTransaction();
 
-        const sql = `
-            UPDATE pedidos 
-            SET  id_cliente =? ,data_entrega=?, tipo_entrega=?, distancia=?, kg_peso=?, km_valor=?, kg_valor=?
-            WHERE id_pedido=?;
-        `;
+            const sqlPedidos = `
+                UPDATE pedidos 
+                SET data_entrega = ?, tipo_entrega = ?, distancia = ?, 
+                kg_peso = ?, km_valor = ?, kg_valor = ?
+                WHERE id_pedido = ?;
+            `;
 
-        const values = [ pidCliente, pDataEntrega, pTipoEntrega, pDistancia, pKgPeso, pKmValor, pKgValor, pIdPedido
-        ];
 
-        const [rows] = await pool.query(sql, values);
-        return rows;
+            const valuesPedidos = [
+                pDataEntrega,
+                pTipoEntrega,
+                pDistancia,
+                pKgPeso,
+                pKmValor,
+                pKgValor,
+                pIdPedido
+            ];
+
+            const [rowsPedidos] = await pool.query(sqlPedidos, valuesPedidos);
+
+            const sqlEntrega = `
+                UPDATE entregas
+                SET status_entrega = ?, valor_distancia = ?, desconto = ?, taxa_extra = ?, 
+                valor_total = ?, valor_peso = ?
+                WHERE id_pedido= ?;
+            `;
+            const valuesEntrega = [
+                pStatusEntrega,
+                pValorDistancia,
+                pDesconto,
+                pTaxaExtra,
+                pValorTotal,
+                pValorPeso,
+                pIdPedido
+            ];
+
+            const [rowsEntrega] = await pool.query(sqlEntrega, valuesEntrega);
+
+            connection.commit();
+
+            return {
+                pedido: rowsPedidos,
+                entrega: rowsEntrega
+            };
+        } catch (error) {
+            connection.rollback();
+            throw error;
+
+        }
+
     },
-    
+
     /**
  * @function excluirPedido
  *

@@ -42,7 +42,7 @@ const pedidosController = {
                 kg_peso
             } = req.body;
 
-            // Valida campos obrigatórios
+            
             if (!id_cliente || !data_entrega || !tipo_entrega || !distancia || !kg_peso) {
                 return res.status(400).json({ erro: "Todos os campos devem ser preenchidos." });
             }
@@ -51,18 +51,18 @@ const pedidosController = {
                 return res.status(400).json({ erro: "O tipo de entrega deve ser 'normal' ou 'urgente'." });
             }
 
-            // Valores fixos para cálculo
-            const km_valor = 5; // R$ por km
-            const kg_valor = 10; // R$ por kg
-            const taxa_extra = tipo_entrega === 'urgente' ? 20 : 0; // taxa extra para entrega urgente
+            
+            const km_valor = 5; 
+            const kg_valor = 10; 
+            const taxa_extra = tipo_entrega === 'urgente' ? 20 : 0; 
 
             // Cálculos
             const valor_distancia = distancia * km_valor;
             const valor_peso = kg_peso * kg_valor;
-            const desconto = tipo_entrega === 'normal' && valor_distancia > 50 ? 10 : 0; // exemplo de desconto
+            const desconto = tipo_entrega === 'normal' && valor_distancia > 50 ? 10 : 0; 
             const valor_total = valor_distancia + valor_peso + taxa_extra - desconto;
 
-            // Chama o model com os valores calculados
+            
             const resultado = await pedidosModel.inserirPedido(
                 id_cliente,
                 data_entrega,
@@ -71,7 +71,7 @@ const pedidosController = {
                 kg_peso,
                 km_valor,
                 kg_valor,
-                'pendente',        // status_entrega
+                'pendente',       
                 valor_distancia,
                 desconto,
                 taxa_extra,
@@ -145,7 +145,7 @@ const pedidosController = {
     atualizaPedido: async (req, res) => {
         try {
             const { id_pedido } = req.params;
-            const { tipo_entrega, distancia, kg_peso } = req.body;
+            const { data_entrega, tipo_entrega, distancia, kg_peso, km_valor, kg_valor } = req.body;
 
             if (!id_pedido) {
                 return res.status(400).json({ erro: "ID do pedido é obrigatório." });
@@ -155,11 +155,32 @@ const pedidosController = {
                 return res.status(400).json({ erro: "Todos os campos devem ser preenchidos." });
             }
 
+            
+            // const km_valor = 5; 
+            // const kg_valor = 10; 
+            const taxa_extra = tipo_entrega === 'urgente' ? 20 : 0; 
+
+            // Cálculos
+            const valor_distancia = distancia * km_valor;
+            const valor_peso = kg_peso * kg_valor;
+            const desconto = tipo_entrega === 'normal' && valor_distancia > 50 ? 10 : 0; 
+            const valor_total = valor_distancia + valor_peso + taxa_extra - desconto;
+
+
             const resultado = await pedidosModel.atualizarPedido(
-                id_pedido,
+                data_entrega,
                 tipo_entrega,
                 distancia,
-                kg_peso
+                kg_peso,
+                km_valor,
+                kg_valor,
+                id_pedido,
+                'calculado',
+                valor_distancia,
+                desconto,
+                taxa_extra,
+                valor_total,
+                valor_peso
             );
 
             return res.status(200).json({

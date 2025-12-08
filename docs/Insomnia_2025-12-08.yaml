@@ -104,7 +104,7 @@ collection:
         meta:
           id: req_0bde27a0ad8b416eaff53ec8829c20dd
           created: 1764614931360
-          modified: 1765210761793
+          modified: 1765217268204
           isPrivate: false
           description: ""
           sortKey: -1764591992573
@@ -189,22 +189,29 @@ collection:
         meta:
           id: req_afc6dc3e915548a3834dffe18a3782f1
           created: 1764592774706
-          modified: 1765211657574
+          modified: 1765217277426
           isPrivate: false
           description: ""
           sortKey: -1764594514409
         method: PUT
         body:
           mimeType: application/json
-          text: "\t{
+          text: "{
 
-            \t\t\"tipo_entrega\": \"urgente\",
+            \"data_entrega\":\"2008-12-13\",
 
-            \t\t\"distancia\": \"30.00\",
+            \"tipo_entrega\":\"urgente\",
 
-            \t\t\"kg_peso\": \"10.00\"
+            \"distancia\": 15,
 
-            \t}
+            \"kg_peso\":2,
+
+            \"km_valor\": 10,
+
+            \"kg_valor\": 10
+
+
+            }
 
 
             \ "
@@ -293,11 +300,11 @@ collection:
             store: true
           rebuildPath: true
       - url: http://localhost:8081/entregas/1
-        name: New Request
+        name: MOSTRAR ENTREGAS
         meta:
           id: req_0a6fe717b8ba4cd1b94ba3840c9ceaa1
           created: 1764605141304
-          modified: 1764605316784
+          modified: 1765218264214
           isPrivate: false
           description: ""
           sortKey: -1764591983165
@@ -316,11 +323,11 @@ collection:
             store: true
           rebuildPath: true
       - url: http://localhost:8081/entrega/1
-        name: New Request
+        name: UPDATE ENTREGA
         meta:
           id: req_88a594c732104974b254aae6efb61f84
           created: 1764605145264
-          modified: 1765211495137
+          modified: 1765218253560
           isPrivate: false
           description: ""
           sortKey: -1764591983215
